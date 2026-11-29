@@ -1236,12 +1236,16 @@ void PreBattleCalcAttackerSkills(struct BattleUnit *attacker, struct BattleUnit 
 					continue;
 
 				for (_j = 0; _j < 4; _j++) {
-					int _x2 = _unit->xPos + gVecs_1x1[i].x;
-					int _y2 = _unit->yPos + gVecs_1x1[i].y;
+					int _x2 = _unit->xPos + gVecs_1x1[_j].x;
+					int _y2 = _unit->yPos + gVecs_1x1[_j].y;
 
 					struct Unit *_unit2 = GetUnitAtPosition(_x2, _y2);
 
 					if (!_unit2)
+						continue;
+
+					/* the attacker itself is adjacent to _unit, it is not a second ally */
+					if (_unit2->index == attacker->unit.index)
 						continue;
 
 					if (!AreUnitsAllied(_unit2->index, _unit->index))
@@ -1281,12 +1285,16 @@ L_SID_Admiration_done:
 					continue;
 
 				for (_j = 0; _j < 4; _j++) {
-					int _x2 = _unit->xPos + gVecs_1x1[i].x;
-					int _y2 = _unit->yPos + gVecs_1x1[i].y;
+					int _x2 = _unit->xPos + gVecs_1x1[_j].x;
+					int _y2 = _unit->yPos + gVecs_1x1[_j].y;
 
 					struct Unit *_unit2 = GetUnitAtPosition(_x2, _y2);
 
 					if (!_unit2)
+						continue;
+
+					/* the attacker itself is adjacent to _unit, it is not a second ally */
+					if (_unit2->index == attacker->unit.index)
 						continue;
 
 					if (!AreUnitsAllied(_unit2->index, _unit->index))
@@ -1712,12 +1720,12 @@ void PreBattleCalcAuraEffect(struct BattleUnit *attacker, struct BattleUnit *def
 #endif
 
 #if (defined(SID_Gentilhomme) && (COMMON_SKILL_VALID(SID_Gentilhomme)))
-				if (SkillTester(unit, SID_Gentilhomme)  && (UNIT_CATTRIBUTES(&attacker->unit) && CA_FEMALE))
+				if (SkillTester(unit, SID_Gentilhomme) && (UNIT_CATTRIBUTES(&attacker->unit) & CA_FEMALE))
 					attacker->battleDefense += SKILL_EFF0(SID_Gentilhomme);
 #endif
 
 #if (defined(SID_Demoiselle) && (COMMON_SKILL_VALID(SID_Demoiselle)))
-				if (SkillTester(unit, SID_Demoiselle)  && !(UNIT_CATTRIBUTES(&attacker->unit) && CA_FEMALE))
+				if (SkillTester(unit, SID_Demoiselle) && !(UNIT_CATTRIBUTES(&attacker->unit) & CA_FEMALE))
 					attacker->battleDefense += SKILL_EFF0(SID_Demoiselle);
 #endif
 			}
@@ -1742,7 +1750,7 @@ void PreBattleCalcAuraEffect(struct BattleUnit *attacker, struct BattleUnit *def
 
 			if (gRange2_In3x3[i]) {
 				allies_gRange2_In3x3++;
-				if (UNIT_CATTRIBUTES(unit) && CA_LORD)
+				if (UNIT_CATTRIBUTES(unit) & CA_LORD)
 					lord_gRange2_In3x3 = true;
 			}
 

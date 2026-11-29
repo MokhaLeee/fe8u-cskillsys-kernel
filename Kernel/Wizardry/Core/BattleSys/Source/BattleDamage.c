@@ -127,7 +127,7 @@ int BattleHit_CalcDamage(struct BattleUnit *attacker, struct BattleUnit *defende
 		RegisterActorEfxSkill(GetBattleHitRound(gBattleHitIterator), SID_Bane);
 		gBattleHitIterator->attributes |= BATTLE_HIT_ATTR_CRIT | BATTLE_HIT_ATTR_SILENCER;
 		gDmg.result = MIN(max_damage, defender->unit.curHP - 1);
-		return max_damage;
+		return gDmg.result;
 	}
 #endif
 

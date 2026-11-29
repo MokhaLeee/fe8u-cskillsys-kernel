@@ -77,7 +77,7 @@ STATIC_DECLAR void BattleCalcReal_ModifyBattleStatusSkills(struct BattleUnit *at
 	if (attacker->battleSpeed > defender->battleSpeed) {
 #if (defined(SID_FlashingBlade) && (COMMON_SKILL_VALID(SID_FlashingBlade)))
 		if (BattleFastSkillTester(attacker, SID_FlashingBlade))
-			attacker->battleCritRate += SKILL_EFF0(SID_HeavyBlade);
+			attacker->battleCritRate += SKILL_EFF0(SID_FlashingBlade);
 #endif
 
 #if (defined(SID_FlashingBladePlus) && (COMMON_SKILL_VALID(SID_FlashingBladePlus)))
