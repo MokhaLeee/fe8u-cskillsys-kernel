@@ -141,7 +141,7 @@ STATIC_DECLAR void GenerateUnitMenuSkillList(struct Unit *unit)
 		u16 sid;
 		const struct MenuItemDef *def;
 
-		if (cnt > UNIT_MENU_SKILL_AMOUNT)
+		if (cnt >= UNIT_MENU_SKILL_AMOUNT)
 			break;
 
 		sid = list->sid[i];
@@ -156,7 +156,14 @@ u8 MenuSkills_OnHelpBox(struct MenuProc *menu, struct MenuItemProc *item)
 {
 	if (IS_SKILL_MENU_ITEM(item->def)) {
 		u16 sid = UnitMenuSkills[MENU_SKILL_INDEX(item->def)];
-		u16 msg = GetSkillMenuInfo(sid)->helpMsgId;
+		const struct MenuItemDef *def = GetSkillMenuInfo(sid);
+		u16 msg;
+
+		/* The list may be regenerated with fewer entries than the menu items */
+		if (!def)
+			return 0;
+
+		msg = def->helpMsgId;
 
 		if (msg == 0)
 			msg = GetSkillDescMsg(sid);

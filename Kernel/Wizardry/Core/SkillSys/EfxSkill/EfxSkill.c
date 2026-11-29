@@ -86,10 +86,12 @@ void NewEfxSkill(struct Anim *anim, int sid)
 {
 	u16 sfx;
 	struct ProcEfxSkillRework *proc;
-	const struct EfxAnimConf *conf = gpEfxSkillAnims[sid];
+	struct EfxAnimConf const *conf;
 
 	if (!(COMMON_SKILL_VALID(sid)))
 		return;
+
+	conf = gpEfxSkillAnims[sid];
 
 	if (!IS_ROM_DATA(conf))
 		conf = gpEfxSkillVanilla;
@@ -121,10 +123,12 @@ void NewEfxCombatArt(struct Anim *anim, int cid)
 {
 	u16 sfx;
 	struct ProcEfxSkillRework *proc;
-	const struct EfxAnimConf *conf = gpEfxCombatArtAnims[cid];
+	struct EfxAnimConf const *conf;
 
 	if (!(COMBART_VALID(cid)))
 		return;
+
+	conf = gpEfxCombatArtAnims[cid];
 
 	if (!IS_ROM_DATA(conf))
 		conf = gpEfxSkillCombat;
