@@ -339,6 +339,14 @@ enum skill_lucky_seven_idx {
 	LUCKY7_MOV,
 };
 
+/**
+ * 0-based turn index used by LuckySeven: turn 1 -> POW, ..., turn 7 -> RES,
+ * turn 8 -> MOV. chapterTurnNumber is 0 before the first turn (e.g. during
+ * prep), where the first stat (POW) is kept.
+ */
+#define LUCKY7_TURN_IDX() \
+	((gPlaySt.chapterTurnNumber ? (gPlaySt.chapterTurnNumber - 1) : 0) & 0x7)
+
 /* Legendary skill */
 extern u16 const *const gpLegendSkillPool;
 int TryActivateLegendSkill(struct Unit *unit, const u16 sid);

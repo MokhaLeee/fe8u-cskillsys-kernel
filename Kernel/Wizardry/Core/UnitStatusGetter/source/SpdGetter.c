@@ -71,7 +71,7 @@ int SpdGetterSkills(int status, struct Unit *unit)
 #endif
 
 #if defined(SID_LuckySeven) && (COMMON_SKILL_VALID(SID_LuckySeven))
-	if (SkillTester(unit, SID_LuckySeven) && (gPlaySt.chapterTurnNumber & 0x7) == LUCKY7_SPD)
+	if (SkillTester(unit, SID_LuckySeven) && LUCKY7_TURN_IDX() == LUCKY7_SPD)
 		status += SKILL_EFF0(SID_LuckySeven);
 #endif
 
@@ -111,7 +111,7 @@ int SpdGetterSkills(int status, struct Unit *unit)
 
 #if defined(SID_LightWeight) && (COMMON_SKILL_VALID(SID_LightWeight))
 	if (SkillTester(unit, SID_LightWeight))
-		if (unit->items[3] == 0)
+		if (GetUnitItemCount(unit) <= 3)
 			status += SKILL_EFF0(SID_LightWeight);
 #endif
 

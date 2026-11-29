@@ -856,8 +856,8 @@ void PreBattleCalcAttackerSkills(struct BattleUnit *attacker, struct BattleUnit 
 #if (defined(SID_BattleVeteran) && (COMMON_SKILL_VALID(SID_BattleVeteran)))
 		case SID_BattleVeteran:
 			tmp = k_udiv(attacker->levelPrevious + GetUnitHiddenLevel(&attacker->unit), 10);
-			attacker->battleHitRate += SKILL_EFF0(SID_RuinedBlade) * tmp;
-			attacker->battleAttack  += SKILL_EFF1(SID_RuinedBlade) * tmp;
+			attacker->battleHitRate += SKILL_EFF1(SID_BattleVeteran) * tmp;
+			attacker->battleAttack  += SKILL_EFF0(SID_BattleVeteran) * tmp;
 			break;
 #endif
 

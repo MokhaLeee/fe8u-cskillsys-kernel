@@ -61,7 +61,7 @@ int SklGetterSkills(int status, struct Unit *unit)
 #endif
 
 #if defined(SID_LuckySeven) && (COMMON_SKILL_VALID(SID_LuckySeven))
-	if (SkillTester(unit, SID_LuckySeven) && (gPlaySt.chapterTurnNumber & 0x7) == LUCKY7_SKL)
+	if (SkillTester(unit, SID_LuckySeven) && LUCKY7_TURN_IDX() == LUCKY7_SKL)
 		status += SKILL_EFF0(SID_LuckySeven);
 #endif
 
