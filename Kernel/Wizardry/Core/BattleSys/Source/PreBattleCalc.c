@@ -964,7 +964,7 @@ void PreBattleCalcAttackerSkills(struct BattleUnit *attacker, struct BattleUnit 
 
 #if (defined(SID_Charge) && (COMMON_SKILL_VALID(SID_Charge)))
 		case SID_Charge:
-			attacker->battleAttack += (gActionData.moveCount * SKILL_EFF0(SID_Charge)) / 2;
+			attacker->battleAttack += (GetActiveUnitMovedTiles(&attacker->unit) * SKILL_EFF0(SID_Charge)) / 2;
 			break;
 #endif
 
@@ -1026,8 +1026,9 @@ void PreBattleCalcAttackerSkills(struct BattleUnit *attacker, struct BattleUnit 
 
 #if (defined(SID_Outrider) && (COMMON_SKILL_VALID(SID_Outrider)))
 		case SID_Outrider:
-			attacker->battleDefense  += gActionData.moveCount * SKILL_EFF0(SID_Outrider);
-			attacker->battleCritRate += gActionData.moveCount * SKILL_EFF1(SID_Outrider);
+			tmp = GetActiveUnitMovedTiles(&attacker->unit);
+			attacker->battleDefense  += tmp * SKILL_EFF0(SID_Outrider);
+			attacker->battleCritRate += tmp * SKILL_EFF1(SID_Outrider);
 			break;
 #endif
 

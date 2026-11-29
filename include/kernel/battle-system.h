@@ -155,6 +155,20 @@ int GetWeaponCost(struct BattleUnit *bu, u16 item);
 extern struct Vec2 gBattleTargetPositionBackup;
 
 /**
+ * `gActionData` only describes the unit that is taking action this turn, while
+ * the pre-battle/range calculations run for both sides of the battle.  A skill
+ * that scales with "tiles moved this turn" must therefore be zero for the side
+ * that did not move, otherwise a defender inherits the attacker's movement.
+ */
+static inline int GetActiveUnitMovedTiles(struct Unit *unit)
+{
+	if (!gActiveUnit || !unit || unit->index != gActiveUnit->index)
+		return 0;
+
+	return gActionData.moveCount;
+}
+
+/**
  * BattleOrder
  */
 enum {

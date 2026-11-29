@@ -63,7 +63,7 @@ int WeaponRangeGetterSkills(int range, struct Unit *unit, u16 item)
 
 #if defined(SID_RunningStart) && (COMMON_SKILL_VALID(SID_RunningStart))
 		if (SkillTester(unit, SID_RunningStart))
-			range = range + gActionData.moveCount / 2;
+			range = range + GetActiveUnitMovedTiles(unit) / 2;
 #endif
 
 #if defined(SID_HighGround) && (COMMON_SKILL_VALID(SID_HighGround))

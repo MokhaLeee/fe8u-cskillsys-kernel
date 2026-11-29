@@ -134,6 +134,7 @@ bool CheckCanTwiceAttackOrder(struct BattleUnit *actor, struct BattleUnit *targe
 			return true;
 		} else if (BattleFastSkillTester(target, SID_RecklessFighter) && (target->hpInitial * 2) >= target->unit.maxHP) {
 			gBattleTemporaryFlag.act_force_twice_order = true;
+			RegisterBattleOrderSkill(SID_RecklessFighter, BORDER_ACT_TWICE);
 			return true;
 		}
 #endif
@@ -225,6 +226,7 @@ bool CheckCanTwiceAttackOrder(struct BattleUnit *actor, struct BattleUnit *targe
 			return true;
 		} else if (BattleFastSkillTester(target, SID_RecklessFighter)) {
 			gBattleTemporaryFlag.tar_force_twice_order = true;
+			RegisterBattleOrderSkill(SID_RecklessFighter, BORDER_TAR_TWICE);
 			return true;
 		}
 #endif
@@ -349,6 +351,7 @@ STATIC_DECLAR bool CheckVantageOrder(void)
 #if defined(SID_PridefulWarrior) && (COMMON_SKILL_VALID(SID_PridefulWarrior))
 	if (BattleFastSkillTester(&gBattleActor, SID_PridefulWarrior)) {
 		/* actor can enable the foe to attack first */
+		RegisterBattleOrderSkill(SID_PridefulWarrior, BORDER_VANTAGE);
 		gBattleTemporaryFlag.vantage_order = true;
 		return true;
 	}
@@ -382,6 +385,12 @@ STATIC_DECLAR u8 PostCalc_ModifyBattleOrderRoundMask(u8 round_mask)
 
 void PreBattleGenerate_GenerateOrderFlags(void)
 {
+	/**
+	 * `BattleOrderSkills` is the efx payload for the flags below, clear it so
+	 * that a path which does not register a skill cannot show a stale one.
+	 */
+	memset(BattleOrderSkills, 0, sizeof(BattleOrderSkills));
+
 	gBattleFlagExt.round_mask = 0;
 
 	/* Well, we need to setup battle speed for twice-order (double-attack) judgement */
@@ -628,7 +637,9 @@ int GetBattleUnitHitCount(struct BattleUnit *actor)
 
 #if defined(SID_ChargePlus) && (COMMON_SKILL_VALID(SID_ChargePlus))
 		if (BattleFastSkillTester(actor, SID_ChargePlus)) {
-			if (MovGetter(gActiveUnit) == gActionData.moveCount)
+			int moved = GetActiveUnitMovedTiles(&actor->unit);
+
+			if (moved != 0 && MovGetter(&actor->unit) == moved)
 				result = result + 1;
 		}
 #endif
