@@ -28,9 +28,9 @@ int GetUnitLevelSkills(struct Unit *unit, int level_from, int level_to, u8 *out_
 
 	#define APPEND_LIST(_sid) \
 	do { \
-		out_buffer[count++] = _sid; \
 		if (count >= max_len) \
 			goto goto_end; \
+		out_buffer[count++] = _sid; \
 	} while (0)
 
 	/**
@@ -101,7 +101,9 @@ int GetUnitLevelSkills(struct Unit *unit, int level_from, int level_to, u8 *out_
 	}
 
 goto_end:
-	out_buffer[count] = 0;
+	if (count < max_len)
+		out_buffer[count] = 0;
+
 	return count;
 
 	#undef APPEND_LIST
@@ -112,7 +114,10 @@ int GetInitialSkillList(struct Unit *unit, u8 *out_buffer, int max_len)
 	int len1, len2;
 
 	len1 =  GetUnitLevelSkills(unit, 0xFE, 0xFF, out_buffer, max_len);
-	len2 = len1 + GetUnitLevelSkills(unit, 0, unit->level, out_buffer + len1, max_len - len1);
+
+	len2 = len1;
+	if (len1 < max_len)
+		len2 = len1 + GetUnitLevelSkills(unit, 0, unit->level, out_buffer + len1, max_len - len1);
 
 	return len2;
 }

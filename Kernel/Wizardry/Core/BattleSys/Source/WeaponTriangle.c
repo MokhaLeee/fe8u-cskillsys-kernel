@@ -14,7 +14,8 @@ STATIC_DECLAR bool WtaHandler_Skill(struct BattleUnit *attacker, struct BattleUn
 
 	for (it = gpWeaponTriangleConfs; it->wtype_a != it->wtype_b; it++) {
 		if (it->wtype_a == attacker->weaponType && it->wtype_b == defender->weaponType) {
-			if (it->sid == 0 || BattleFastSkillTester(attacker, it->sid)) {
+			/* The ARM skill tester requires `sid` in 0x01..0x3FF */
+			if (!COMMON_SKILL_VALID(it->sid) || BattleFastSkillTester(attacker, it->sid)) {
 				if (it->is_buff) {
 					status->bonus.atk += it->bonus_atk;
 					status->bonus.def += it->bonus_def;

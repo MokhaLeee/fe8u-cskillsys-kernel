@@ -163,6 +163,9 @@ STATIC_DECLAR void TryAddSkillLvupPConf(struct Unit *unit, int level)
 	const struct SkillPreloadPConf *pConf = &gpSkillPreloadPData[UNIT_CHAR_ID(unit)];
 	int _level = k_udiv(level, 5) * 5;
 
+	/* Keep the lookup inside the table, same as UnitAutoLoadSkills() */
+	LIMIT_AREA(_level, 0, CHAX_MAX_RECORD_LEVEL);
+
 	for (i = 0; i < 5; i++) {
 		sid = pConf->skills[_level + i];
 
@@ -180,6 +183,9 @@ STATIC_DECLAR void TryAddSkillLvupJConf(struct Unit *unit, int level)
 
 	const struct SkillPreloadJConf *jConf = &gpSkillPreloadJData[UNIT_CLASS_ID(unit)];
 	int _level = k_udiv(level, 5) * 5;
+
+	/* Keep the lookup inside the table, same as UnitAutoLoadSkills() */
+	LIMIT_AREA(_level, 0, CHAX_MAX_LEVEL);
 
 	for (i = 0; i < 5; i++) {
 		sid = jConf->skills[_level + i];
