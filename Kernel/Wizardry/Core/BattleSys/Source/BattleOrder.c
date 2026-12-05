@@ -365,14 +365,15 @@ STATIC_DECLAR u8 PostCalc_ModifyBattleOrderRoundMask(u8 round_mask)
 	u8 ret = round_mask;
 
 #if defined(SID_LastWord) && (COMMON_SKILL_VALID(SID_LastWord))
-	if (!(round_mask & UNWIND_DOUBLE_ACT)) {
+	/* only when the enemy doubles */
+	if (!(round_mask & UNWIND_DOUBLE_ACT) && (round_mask & UNWIND_DOUBLE_TAR)) {
 		if (BattleFastSkillTester(&gBattleActor, SID_LastWord)) {
 			RegisterBattleOrderSkill(SID_LastWord, BORDER_ACT_TWICE);
 			ret |= UNWIND_DOUBLE_ACT;
 		}
 	}
 
-	if (!(round_mask & UNWIND_DOUBLE_TAR)) {
+	if (!(round_mask & UNWIND_DOUBLE_TAR) && (round_mask & UNWIND_DOUBLE_ACT)) {
 		if (BattleFastSkillTester(&gBattleTarget, SID_LastWord)) {
 			RegisterBattleOrderSkill(SID_LastWord, BORDER_TAR_TWICE);
 			ret |= UNWIND_DOUBLE_TAR;

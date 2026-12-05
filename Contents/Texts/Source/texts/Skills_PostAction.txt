@@ -80,14 +80,14 @@ P-Strike[X]
 ## MSG_SKILL_PoisonStrike
 Poison Strike:[NL]
 If user initiated combat, deal up to[NL]
-20% of enemy's current HP in damage.[X]
+20% of enemy's max HP in damage.[X]
 
 ## MSG_SKILL_GrislyWound_NAME
 G-Wound[X]
 
 ## MSG_SKILL_GrislyWound
 Grisly Wound:[NL]
-Deal up to 20% of the enemy's current[NL]
+Deal up to 20% of the enemy's max[NL]
 HP in damage, after combat.[X]
 
 ## MSG_SKILL_Clearance
@@ -97,7 +97,7 @@ Clear own negative status after combat[X]
 ## MSG_SKILL_Despoil
 Despoil:[NL]
 Gain a red gem after killing an[NL]
-enemy unit. (Skill % activation)[X]
+enemy unit.[X]
 
 ## MSG_SKILL_SoulSap
 Soul Sap: At the end of this unit's[NL]

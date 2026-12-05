@@ -9,7 +9,7 @@ extern int (*gpExternalPrePhaseHealCalc)(int cur, struct Unit *unit);
 
 FORCE_DECLARE static int has_ally(struct Unit *unit)
 {
-	int i;
+	int i, ret = 0;
 
 	for (i = 0; i < ARRAY_COUNT_RANGE2x2; i++) {
 		int _x = unit->xPos + gVecs_2x2[i].x;
@@ -23,15 +23,15 @@ FORCE_DECLARE static int has_ally(struct Unit *unit)
 			continue;
 
 		if (AreUnitsAllied(unit->index, unit_ally->index)) {
-			i = 1;
+			/* keep looking: any ally within 2 tiles may have Amaterasu, not only the first one found */
+			ret |= 1;
 #if defined(SID_Amaterasu) && (COMMON_SKILL_VALID(SID_Amaterasu))
 			if (SkillTester(unit_ally, SID_Amaterasu))
-				i += 1 << 2;
+				ret |= 1 << 2;
 #endif
-			return i;
 		}
 	}
-	return false;
+	return ret;
 }
 
 STATIC_DECLAR int GetPrePhaseHealAmount(struct Unit *unit)
