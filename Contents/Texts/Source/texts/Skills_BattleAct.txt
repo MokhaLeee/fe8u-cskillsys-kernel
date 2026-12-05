@@ -121,7 +121,7 @@ When attacking with an Axe, hit + attack%.[NL]
 ## MSG_SKILL_Armsthrift
 Armsthrift:[NL]
 A weapon use is not consumed.[NL]
-(Skill % activation).[X]
+(Luck % activation).[X]
 
 ## MSG_SKILL_SureShot
 SureShot:[NL]

@@ -5,7 +5,7 @@ enemies within 3 tiles.[X]
 
 ## MSG_SKILL_Bond
 Bond:[NL]
-+10 Hit, +3 damage to all[NL]
++10 Hit, +2 damage to all[NL]
 allies within 3 tiles.[X]
 
 ## MSG_SKILL_Intimidate
