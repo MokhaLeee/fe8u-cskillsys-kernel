@@ -1032,7 +1032,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 	[SID_WonderGuard] = {
 		.name = MSG_SKILL_WonderGuard_NAME,
 		.desc = MSG_SKILL_WonderGuard,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_WonderGuard,
 	},
 #endif
 
@@ -1040,7 +1040,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 	[SID_PoisonPoint] = {
 		.name = MSG_SKILL_PoisonPoint_NAME,
 		.desc = MSG_SKILL_PoisonPoint,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_PoisonPoint,
 	},
 #endif
 
@@ -1608,7 +1608,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_NoGuard) && COMMON_SKILL_VALID(SID_NoGuard))
 	[SID_NoGuard] = {
 		.desc = MSG_SKILL_NoGuard,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_NoGuard,
 	},
 #endif
 
@@ -2409,21 +2409,21 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_CounterRoar) && COMMON_SKILL_VALID(SID_CounterRoar))
 	[SID_CounterRoar] = {
 		.desc = MSG_SKILL_CounterRoar,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_CounterRoar,
 	},
 #endif
 
 #if (defined(SID_Gambit) && COMMON_SKILL_VALID(SID_Gambit))
 	[SID_Gambit] = {
 		.desc = MSG_SKILL_Gambit,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_Gambit,
 	},
 #endif
 
 #if (defined(SID_MagicGambit) && COMMON_SKILL_VALID(SID_MagicGambit))
 	[SID_MagicGambit] = {
 		.desc = MSG_SKILL_MagicGambit,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_MagicGambit,
 	},
 #endif
 
@@ -2561,7 +2561,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 	[SID_CrusaderWard] = {
 		.name = MSG_SKILL_CrusaderWard_NAME,
 		.desc = MSG_SKILL_CrusaderWard,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_CrusaderWard,
 	},
 #endif
 
@@ -2745,7 +2745,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_BidingBlow) && COMMON_SKILL_VALID(SID_BidingBlow))
 	[SID_BidingBlow] = {
 		 .desc = MSG_SKILL_BidingBlow,
-		 .icon = GFX_SkillIcon_WIP,
+		 .icon = GFX_SkillIcon_BidingBlow,
 	},
 #endif
 
@@ -2881,7 +2881,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_LastWord) && COMMON_SKILL_VALID(SID_LastWord))
 	[SID_LastWord] = {
 		 .desc = MSG_SKILL_LastWord,
-		 .icon = GFX_SkillIcon_WIP,
+		 .icon = GFX_SkillIcon_LastWord,
 	},
 #endif
 
@@ -3232,7 +3232,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_Pickup) && COMMON_SKILL_VALID(SID_Pickup))
 	[SID_Pickup] = {
 		.desc = MSG_SKILL_Pickup,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_Pickup,
 	},
 #endif
 
@@ -3586,7 +3586,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_Deal) && COMMON_SKILL_VALID(SID_Deal))
 	[SID_Deal] = {
 		.desc = MSG_SKILL_Deal,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_Deal,
 	},
 #endif
 
@@ -3701,7 +3701,7 @@ const struct SkillInfo gSkillInfos[MAX_SKILL_NUM + 1] = {
 #if (defined(SID_ShieldPulse) && COMMON_SKILL_VALID(SID_ShieldPulse))
 	[SID_ShieldPulse] = {
 		.desc = MSG_SKILL_ShieldPulse,
-		.icon = GFX_SkillIcon_WIP,
+		.icon = GFX_SkillIcon_ShieldPulse,
 	},
 #endif
 

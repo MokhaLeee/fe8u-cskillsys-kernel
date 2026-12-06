@@ -27,6 +27,7 @@
 - [GratedShtick](https://feuniverse.us/u/gratedshtick/summary)
 - JeorgeReds: BonusDoubler
 - GratedShtick: Perch
+- cdrom93: BidingBlow, CounterRoar, CrusaderWard, Deal, Gambit, LastWord, MagicGambit, NoGuard, Pickup, PoisonPoint, ShieldPulse, WonderGuard (some built from this repository's BrashAssault, Bargain, Pavise, Armsthrift, ShortShield, TowerShield, GreatShield, Hawkeye, QuickRiposte and Discipline icons)
 
 ## Portraits
 - Melia
