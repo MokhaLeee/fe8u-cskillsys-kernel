@@ -220,11 +220,11 @@ bool CheckCanTwiceAttackOrder(struct BattleUnit *actor, struct BattleUnit *targe
 #endif
 
 #if defined(SID_RecklessFighter) && (COMMON_SKILL_VALID(SID_RecklessFighter))
-		if (BattleFastSkillTester(actor, SID_RecklessFighter)) {
+		if (BattleFastSkillTester(actor, SID_RecklessFighter) && ref_actor_hp_above_half) {
 			RegisterBattleOrderSkill(SID_RecklessFighter, BORDER_TAR_TWICE);
 			gBattleTemporaryFlag.tar_force_twice_order = true;
 			return true;
-		} else if (BattleFastSkillTester(target, SID_RecklessFighter)) {
+		} else if (BattleFastSkillTester(target, SID_RecklessFighter) && ref_target_hp_above_half) {
 			gBattleTemporaryFlag.tar_force_twice_order = true;
 			RegisterBattleOrderSkill(SID_RecklessFighter, BORDER_TAR_TWICE);
 			return true;

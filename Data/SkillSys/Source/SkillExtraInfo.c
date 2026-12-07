@@ -1156,7 +1156,7 @@ const struct SkillExtraInfo gSkillExtraInfo[MAX_SKILL_NUM + 1] = {
 #endif
 
 #if (defined(SID_SolidRock) && COMMON_SKILL_VALID(SID_SolidRock))
-	[SID_SolidRock] = {{ 100 }},
+	[SID_SolidRock] = {{ 50 }},
 #endif
 
 #if (defined(SID_MeleeManiac) && COMMON_SKILL_VALID(SID_MeleeManiac))

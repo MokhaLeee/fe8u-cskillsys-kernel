@@ -23,8 +23,8 @@ attacking and defeating an enemy.[NL]
 
 ## MSG_SKILL_SavageBlow
 Savage Blow:[NL]
-After attacking, enemies[NL]
-within 2 tiles take 20% damage.[X]
+After attacking, enemies in 2[NL]
+tiles take 20% of damage dealt.[X]
 
 ## MSG_SKILL_BreathOfLife
 Breath Life:[NL]
@@ -56,7 +56,7 @@ Allies only get buffs, and vice-versa.[X]
 
 ## MSG_SKILL_Lifetaker
 Lifetaker:[NL]
-Restore up to 25% current HP after[NL]
+Restore up to 25% max HP after[NL]
 attacking and defeating an enemy.[X]
 
 ## MSG_SKILL_Tsuzuku

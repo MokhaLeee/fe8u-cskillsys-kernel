@@ -1,7 +1,7 @@
 ## MSG_SKILL_LifeAndDeath
 Life-Death:[NL]
-For both unit and enemy,[NL]
-STR/MAG +5, DEF/RES -5.[X]
+STR/MAG/SKL/SPD +5,[NL]
+DEF/RES -5.[X]
 
 ## MSG_SKILL_Fury
 Fury:[NL]

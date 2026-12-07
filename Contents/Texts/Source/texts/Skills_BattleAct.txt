@@ -51,7 +51,7 @@ Restore damage dealt as HP.[NL]
 ## MSG_SKILL_DragonFang
 DragonFang:[NL]
 Damage +50%.[NL]
-(Skill % activation).[X]
+(Skill * 2% activation).[X]
 
 ## MSG_SKILL_Colossus
 Colossus:[NL]

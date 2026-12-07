@@ -145,8 +145,8 @@ cannot be crit.[X]
 
 ## MSG_SKILL_BlueFlame
 Blue Flame: Attack +2 to this[NL]
-unit. When adjacent to an ally[NL]
-with this skill, gain Attack +2.[X]
+unit. When adjacent to an ally,[NL]
+gain additional Attack +2.[X]
 
 ## MSG_SKILL_Frenzy
 Frenzy: [NL]
@@ -689,7 +689,7 @@ AR-Crit[X]
 ## MSG_SKILL_AirRaidCrit
 AirCrit-Attack:[NL]
 When standing on a tile the enemy[NL]
-cannot enter, CRT + 5.[X]
+cannot enter, CRT + 15.[X]
 
 ## MSG_SKILL_AirRaidDefense_NAME
 AR-Defense[X]
