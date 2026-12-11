@@ -604,11 +604,11 @@ unit's battle speed.[X]
 
 ## MSG_SKILL_SlushRush
 SlushRush:[NL]
-If it is snowing, double this[NL]
+If it is snowing, double[NL]
 this unit's battle speed.[X]
 
 ## MSG_SKILL_SandRush
-SwiftSwim:[NL]
+SandRush:[NL]
 If there is a sandstorm, double[NL]
 this unit's battle speed.[X]
 
@@ -849,7 +849,8 @@ L-Brace[X]
 
 ## MSG_SKILL_LunarBrace
 Lunar Brace:[NL]
-Negate 25% of enemy defense.[X]
+Negate 25% of enemy defense[NL]
+when initiating combat.[X]
 
 ## MSG_SKILL_EffectSpore_NAME
 E-Spore[X]
@@ -987,8 +988,8 @@ he gain +50 avoid but -50 hit.[X]
 
 ## MSG_SKILL_Stubborn
 Stubborn:[NL]
-If unit has more Losses[NL]
-than enemy, gains +5 str/spd.[X]
+If foe's Atk+Def are higher[NL]
+than unit's, +5 Atk/Spd.[X]
 
 ## MSG_SKILL_Perch
 Perch:[NL]
