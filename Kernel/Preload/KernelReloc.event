@@ -9,7 +9,7 @@ gpHealAmountGetters: POIN gHealAmountGetters
 gpBattleDamageCalcFuncs: POIN BattleDamageCalcFuncs
 gpBattleRealDamageCalcFuncs: POIN BattleRealDamageCalcFuncs
 gpBeginActionHooks: POIN gBeginActionHooks
-gpChapterInitHooks: POIN ChapterInitHooks
+gpChapterInitHooks_PreEvent: POIN ChapterInitHooks_PreEvent
 gpGameInitHookTable: POIN gGameInitHookTable
 gpSkillActionFuncTable: POIN gSkillActionFuncTable
 gpPostActionFuncs: POIN gPostActionFuncs
@@ -103,5 +103,7 @@ _thumb(pr_HerosMovement_UM_OnDarw)     jumpToHack(HerosMovement_UM_OnDarw)
 _thumb(pr_HerosMovement_UM_Effect)     jumpToHack(HerosMovement_UM_Effect)
 _thumb(pr_HerosMovement_UM_Hover)      jumpToHack(HerosMovement_UM_Hover)
 _thumb(pr_HerosMovement_UM_Unhover)    jumpToHack(HerosMovement_UM_Unhover)
+
+gpChapterInitHooks_PostEvent: POIN ChapterInitHooks_PostEvent
 
 KERNEL_RELOC_END:

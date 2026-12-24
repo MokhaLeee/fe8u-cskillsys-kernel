@@ -1,10 +1,14 @@
 /* void (*)(void) */
 ALIGN 4
-ChapterInitHooks:
+ChapterInitHooks_PreEvent:
     POIN InitRandC
     POIN ResetUnitsExpaSus
     POIN DemoUnitExpa_OnChapterInit DemoUnitExpaSus_OnChapterInit
     POIN ResetStatDeuffBuf
-    POIN ChapterInit_SetInitiativeStatus
     POIN ChapterInit_ResetPlayStExpa
+    WORD 0
+
+ALIGN 4
+ChapterInitHooks_PostEvent:
+    POIN ChapterInit_SetInitiativeStatus
     WORD 0
