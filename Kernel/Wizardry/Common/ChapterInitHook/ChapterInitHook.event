@@ -2,8 +2,15 @@
 #define CHAPTER_INIT_HOOK_INSTALLED
 
 PUSH
+#ifndef CONFIG_COMMON_PROTECTION_ENBALED
+    ORG $59A244
+    POIN ChapterInitHook_PreEvent
+
     ORG $59A254
-    POIN ChapterInitHook
+    POIN ChapterInitHook_PostEvent
+
+    PROTECT 0x0059A1F0 0x0059A438 // gProc_BMapMain
+#endif // COMMON_PROTECTION_ENBALED
 POP
 
 #include "Source/ChapterInit.lyn.event"

@@ -3,7 +3,9 @@
 // include "data.event"
 
 PUSH
+#ifndef CONFIG_COMMON_PROTECTION_ENBALED
     ORG 0x59A2C0
     PROC_CALL_ROUTINE_2(PrePhaseHook)
     PROTECT 0x0059A1F0 0x0059A438 // gProc_BMapMain
+#endif // COMMON_PROTECTION_ENBALED
 POP

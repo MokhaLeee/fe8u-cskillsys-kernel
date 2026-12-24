@@ -16,6 +16,15 @@ PUSH
 	PROC_CALL_ROUTINE_2(EndTurnHook_PlayerPhase)
 	PROTECT 0x0059AAD8 0x0059ACE8 // gProcScr_PlayerPhase
 
+	// bm
+    ORG $59A244
+    POIN ChapterInitHook_PreEvent
+    ORG $59A254
+    POIN ChapterInitHook_PostEvent
+    ORG 0x59A2C0
+    PROC_CALL_ROUTINE_2(PrePhaseHook)
+    PROTECT 0x0059A1F0 0x0059A438 // gProc_BMapMain
+
 	// ai phase
 	ORG 0x5A7F14
 	POIN AiPhaseInitRework
