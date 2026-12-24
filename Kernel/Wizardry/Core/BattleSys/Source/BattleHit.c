@@ -187,9 +187,14 @@ void BattleGenerateHitEffects(struct BattleUnit *attacker, struct BattleUnit *de
 			calc_hp_change_ext(attacker);
 		} else {
 			calc_hp_change_ext(defender);
+
+			/**
+			 * Devil may conflict to hp-drain on anim.
+			 * Here we directly banned drain on devil attack
+			 */
+			BattleHit_CalcHpDrain(attacker, defender);
 		}
 
-		BattleHit_CalcHpDrain(attacker, defender);
 		BattleHit_InjectNegativeStatus(attacker, defender);
 	}
 
