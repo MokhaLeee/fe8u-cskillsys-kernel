@@ -1,6 +1,7 @@
 #include "common-chax.h"
 #include "map-anims.h"
 #include "skill-system.h"
+#include "kernel-lib.h"
 #include "constants/skills.h"
 #include "constants/texts.h"
 
@@ -28,7 +29,8 @@ u8 HealingFocus_OnSelected(struct MenuProc *menu, struct MenuItemProc *item)
 	return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
 
-static void ActionHealingFocus_CallBack1(ProcPtr proc)
+_maybe_unused
+static void heal_anim_callback(ProcPtr proc)
 {
 	struct MuProc *mu;
 
@@ -45,12 +47,23 @@ static void ActionHealingFocus_CallBack1(ProcPtr proc)
 
 bool Action_HealingFocus(ProcPtr parent)
 {
+#if 0
+	/**
+	 * It is reported this may cause freeze
+	 * but we failed to reproduce this issue.
+	 */
 	CallMapAnim_HealExt(
 		parent,
 		gActiveUnit,
 		Div(GetUnitMaxHp(gActiveUnit) * SKILL_EFF0(SID_HealingFocus), 100),
-		ActionHealingFocus_CallBack1,
+		heal_anim_callback,
 		NULL);
+#else
+	AddUnitHp(
+		gActiveUnit,
+		perc_of(GetUnitMaxHp(gActiveUnit), SKILL_EFF0(SID_HealingFocus)));
+#endif
+
 	return true;
 }
 #endif
